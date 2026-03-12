@@ -1,0 +1,24 @@
+server.port: 5601
+server.host: "0.0.0.0"
+elasticsearch.hosts: ["http://elasticsearch:9200"]
+
+# OAuth 2.0 配置
+xpack.security.authc.providers:  
+  oauth2.feishu:
+    order: 0
+    realm: feishu
+
+xpack.security.authc.realms.oauth2.feishu:
+  order: 0
+  client_id: ""
+  client_secret: ""
+  redirect_uri: "http://localhost:5601/api/security/v1/oidc/callback"
+  scope: "openid email profile"
+  authorization_endpoint: "https://open.feishu.cn/open-apis/authen/v1/index"
+  token_endpoint: "https://open.feishu.cn/open-apis/authen/v1/access_token"
+  userinfo_endpoint: "https://open.feishu.cn/open-apis/authen/v1/user_info"
+  jwkset_path: "https://open.feishu.cn/open-apis/jwt/jwks"
+  claims:
+    name: name
+    email: email
+    preferred_username: email
